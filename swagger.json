@@ -1,0 +1,116 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Order API",
+    "version": "1.0.0",
+    "description": "API para gerenciamento de pedidos - documenta\u00e7\u00e3o m\u00ednima gerada automaticamente"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/order": {
+      "post": {
+        "summary": "Cria um novo pedido",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Pedido criado"
+          },
+          "400": {
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida"
+          },
+          "409": {
+            "description": "Pedido j\u00e1 existe"
+          }
+        }
+      }
+    },
+    "/order/{orderId}": {
+      "get": {
+        "summary": "Obter pedido por orderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "N\u00e3o encontrado"
+          }
+        }
+      },
+      "put": {
+        "summary": "Atualiza pedido por orderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Atualizado"
+          },
+          "404": {
+            "description": "N\u00e3o encontrado"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deleta pedido por orderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deletado"
+          },
+          "404": {
+            "description": "N\u00e3o encontrado"
+          }
+        }
+      }
+    },
+    "/order/list": {
+      "get": {
+        "summary": "Lista todos os pedidos",
+        "responses": {
+          "200": {
+            "description": "Lista retornada"
+          }
+        }
+      }
+    }
+  }
+}
